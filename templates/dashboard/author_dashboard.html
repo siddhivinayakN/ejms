@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Author Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <h3 class="card-title"><i class="fa-solid fa-file-arrow-up"></i> Submit New Article</h3>
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary full-width">Upload Research Paper</button>
+        </form>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 class="card-title"><i class="fa-solid fa-list-check"></i> My Submissions</h3>
+        {% if my_articles %}
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Abstract</th> <th>Date Submitted</th>
+                        <th>Status</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for article in my_articles %}
+                    <tr>
+                        <td class="font-bold">{{ article.title }}</td>
+                        
+                        <td>
+                            <button onclick="toggleAbstract('{{ article.id }}')" class="btn-login" style="padding: 5px 12px !important; font-size: 0.75rem !important; background-color: #6366f1 !important;">
+                                <i class="fa-solid fa-eye"></i> View
+                            </button>
+                            <div id="abs-{{ article.id }}" style="display: none; margin-top: 8px; font-size: 0.8rem; color: #cbd5e1; background: rgba(30, 41, 59, 0.9); padding: 10px; border-radius: 8px; max-width: 250px; line-height: 1.4; position: absolute; z-index: 100; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                                {{ article.abstract }}
+                            </div>
+                        </td>
+
+                        <td>{{ article.submission_date|date:"M d, Y" }}</td>
+                        <td><span class="status-badge">{{ article.status }}</span></td>
+                        <td>
+                            {% if article.pdf_file %}
+                                <a href="{{ article.pdf_file.url }}" target="_blank" class="view-link">
+                                    <i class="fa-solid fa-file-pdf"></i> View
+                                </a>
+                            {% else %}
+                                <span class="no-file">No File</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty-msg">You haven't submitted any articles yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function toggleAbstract(id) {
+    var x = document.getElementById("abs-" + id);
+    if (x.style.display === "none") {
+        // Close all other open abstracts first
+        document.querySelectorAll('[id^="abs-"]').forEach(el => el.style.display = 'none');
+        x.style.display = "block";
+    } else {
+        x.style.display = "none";
+    }
+}
+
+// Close abstract if clicking outside
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.btn-login') && !event.target.closest('[id^="abs-"]')) {
+        document.querySelectorAll('[id^="abs-"]').forEach(el => el.style.display = 'none');
+    }
+});
+</script>
+{% endblock %}

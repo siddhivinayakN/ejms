@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Research Portal{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Welcome to the E-Journals Management System</h1>
+    <p>A secure, scalable, and professional platform for submitting, reviewing, and publishing academic research.</p>
+    
+    <div class="action-buttons">
+        <a href="{% url 'author_dashboard' %}" class="btn btn-primary">Submit an Article</a>
+        <a href="{% url 'browse_journals' %}" class="btn btn-secondary">Browse Published Journals</a>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <i class="fa-solid fa-file-arrow-up"></i>
+        <h3>For Authors</h3>
+        <p>Easily submit your manuscripts and track the status of your research through our transparent tracking system.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fa-solid fa-user-check"></i>
+        <h3>For Reviewers</h3>
+        <p>Access assigned articles, provide structured feedback, and help maintain the quality of published research.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fa-solid fa-globe"></i>
+        <h3>For Readers</h3>
+        <p>Explore a rich digital library of peer-reviewed journals and academic articles from worldwide researchers.</p>
+    </div>
+</div>
+{% endblock %}

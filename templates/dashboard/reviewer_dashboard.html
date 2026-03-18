@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Reviewer Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container" style="margin-top: 2rem;">
+    <div class="dashboard-card">
+        <h3 class="card-title"><i class="fa-solid fa-user-check"></i> Assigned Reviews</h3>
+        
+        {% if assigned_reviews %}
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Article Title</th>
+                        <th>Document</th>
+                        <th>Your Rating</th>
+                        <th>Submit Feedback</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in assigned_reviews %}
+                    <tr>
+                        <td class="font-bold">{{ review.article.title }}</td>
+                        <td>
+                            <a href="{{ review.article.pdf_file.url }}" target="_blank" class="view-link">
+                                <i class="fa-solid fa-file-pdf"></i> Read PDF
+                            </a>
+                        </td>
+                        <td>
+                            {% if review.rating %}
+                                <span class="status-badge">⭐ {{ review.rating }} / 5</span>
+                            {% else %}
+                                <span class="no-file italic">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" class="reviewer-mini-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="review_id" value="{{ review.id }}">
+                                {{ form.as_p }}
+                                <button type="submit" class="btn-primary" style="padding: 5px 15px; font-size: 0.8rem;">Submit</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty-msg">You currently have no articles assigned for review.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

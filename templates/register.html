@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="dashboard-card" style="width: 100%; max-width: 500px; margin: 2rem auto;">
+        <h2 class="card-title" style="text-align: center; margin-bottom: 1.5rem;">Create Account</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div style="color: #dc3545; font-size: 0.8rem; margin-bottom: 1rem;">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Register</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 1.5rem;">
+            Already have an account? <a href="{% url 'login' %}" class="view-link">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

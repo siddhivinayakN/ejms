@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Digital Library | EJMS{% endblock %}
+
+{% block content %}
+<div class="hero-section" style="padding: 3rem 0;">
+    <h1 class="card-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Digital Research Library</h1>
+    <p class="text-muted">Explore peer-reviewed and published academic research from our global community.</p>
+
+    <form method="GET" action="{% url 'browse_journals' %}" class="auth-container" style="min-height: auto; margin-top: 2rem;">
+        <div style="display: flex; gap: 10px; width: 100%; max-width: 600px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 15px; backdrop-filter: blur(5px);">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search by article title..." class="modern-input" style="margin: 0; flex: 1;">
+            <button type="submit" class="btn-primary" style="padding: 10px 25px;"><i class="fa-solid fa-magnifying-glass"></i></button>
+            {% if query %}
+                <a href="{% url 'browse_journals' %}" class="btn-save" style="background: #64748b; text-decoration: none; display: flex; align-items: center;">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 4rem;">
+    {% if articles %}
+        {% for article in articles %}
+        <div class="article-card zoom-card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+            
+            <div class="article-image-container" style="background: var(--primary-grad); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; height: 180px;">
+    
+    <i class="fa-solid fa-file-pdf" style="font-size: 7rem; color: rgba(255,255,255,0.15); position: absolute; transform: rotate(-15deg); right: -15px; bottom: -15px; transition: 0.5s;"></i>
+    
+    <div style="text-align: center; z-index: 2; color: white; transition: 0.3s;" class="branding-content">
+        <i class="fa-solid fa-book-open-reader fa-3x" style="margin-bottom: 12px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"></i>
+        <span style="font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 50px; backdrop-filter: blur(5px);">Research</span>
+    </div>
+
+    <div style="position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transform: skewX(-25deg); transition: 0.7s;" class="card-shine"></div>
+</div>
+            <div class="article-card-content" style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="margin-bottom: 15px; font-size: 1.2rem; line-height: 1.4;">{{ article.title }}</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px;">
+                        <i class="fa-solid fa-user-pen" style="color: var(--primary-indigo);"></i> 
+                        <strong>Author:</strong> {{ article.author.name }}
+                    </p>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">
+                        <i class="fa-regular fa-calendar" style="color: var(--primary-indigo);"></i> 
+                        <strong>Published:</strong> {{ article.submission_date|date:"M d, Y" }}
+                    </p>
+                </div>
+                
+                <div style="margin-top: auto;">
+                    {% if article.pdf_file %}
+                        <a href="{{ article.pdf_file.url }}" target="_blank" class="btn-primary" style="display: block; width: 100%; text-decoration: none;">
+                            <i class="fa-solid fa-file-pdf"></i> Read Full Article
+                        </a>
+                    {% else %}
+                        <button class="btn-save" disabled style="width: 100%; opacity: 0.5; background: #94a3b8;">No File Access</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="dashboard-card" style="grid-column: 1 / -1; text-align: center; padding: 5rem;">
+            <i class="fa-regular fa-folder-open fa-4x" style="color: #cbd5e1; margin-bottom: 1.5rem;"></i>
+            <h3 style="color: var(--text-light);">No articles found matching your search.</h3>
+            <a href="{% url 'browse_journals' %}" class="view-link" style="margin-top: 1rem; display: inline-block;">View all research</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

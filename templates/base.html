@@ -1,0 +1,105 @@
+ 
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJMS | {% block title %}Home{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   
+   <nav class="navbar">
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="nav-brand"><a href="{% url 'home' %}">EJMS Portal</a></div>
+    </div>
+
+    <ul class="nav-links" id="nav-list">
+        <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'browse_journals' %}" class="{% if request.resolver_match.url_name == 'browse_journals' %}active{% endif %}">Browse Journals</a></li>
+            {% if user.is_author or user.is_editor %}
+                <li><a href="{% url 'author_dashboard' %}" class="{% if request.resolver_match.url_name == 'author_dashboard' %}active{% endif %}">Author Dashboard</a></li>
+            {% endif %}
+            {% if user.is_editor %}
+                <li><a href="{% url 'editor_dashboard' %}" class="{% if request.resolver_match.url_name == 'editor_dashboard' %}active{% endif %}">Editor Dashboard</a></li>
+            {% endif %}
+            {% if user.is_reviewer or user.is_editor %}
+                <li><a href="{% url 'reviewer_dashboard' %}" class="{% if request.resolver_match.url_name == 'reviewer_dashboard' %}active{% endif %}">Reviewer Dashboard</a></li>
+            {% endif %}
+        {% endif %}
+    </ul>
+
+    <div class="nav-actions" style="display: flex; align-items: center; gap: 12px;">
+        <button id="theme-toggle" class="theme-btn"><i class="fa-solid fa-moon"></i></button>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn-login" style="background-color: #9355e5 !important; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px !important;">
+                <span class="user-text" style="font-weight: 600; border-right: 1px solid rgba(255,255,255,0.3); padding-right: 10px;">
+                    {{ user.username }} 
+                    <small style="color: rgb(233, 251, 152);">
+                        {% if user.is_reviewer %}.r{% elif user.is_editor %}.e{% elif user.is_author %}.a{% endif %}
+                    </small>
+                </span>
+                <span style="font-size: 0.85rem; opacity: 0.9;">Logout</span>
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-login">Login</a>
+        {% endif %}
+    </div>
+</nav>
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 E-Journals Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+   
+</button>
+
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    });
+
+    // Check for saved theme on load
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        icon.className = 'fa-solid fa-sun';
+    }
+
+    const menuToggle = document.getElementById('mobile-menu');
+const navList = document.getElementById('nav-list');
+
+menuToggle.addEventListener('click', () => {
+    navList.classList.toggle('active');
+    
+    // Optional: Change icon from bars to 'X' when open
+    const icon = menuToggle.querySelector('i');
+    if (navList.classList.contains('active')) {
+        icon.classList.replace('fa-bars', 'fa-xmark');
+    } else {
+        icon.classList.replace('fa-xmark', 'fa-bars');
+    }
+});
+</script>
+
+</body>
+</html>
