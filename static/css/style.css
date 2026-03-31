@@ -1,4 +1,3 @@
-/* Base Variables & Reset */
 
 :root {
     --primary-blue: #0056b3;
@@ -16,12 +15,11 @@
 }
 
 body {
-    /* Move the image here for a full-page background */
     background: linear-gradient(rgba(201, 233, 239, 0.644), rgba(255, 255, 255, 0.85)), 
                 url('../images/bg1.jpg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* Parallax effect */
+    background-attachment: fixed; 
     background-repeat: no-repeat;
     
     color: var(--text-main);
@@ -33,9 +31,9 @@ body {
 /* Navigation Bar */
 .navbar {
     display: flex;
-    justify-content: space-between; /* Brand/hamburger on left, nav-items on right */
-    align-items: center; /* Vertically centers all items */
-    padding: 10px 20px; /* Optional standard padding */
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 20px; 
 }
 
 .nav-brand a {
@@ -46,11 +44,11 @@ body {
 }
 
 .nav-links {
-    margin: 0 !important; /* Forces reset */
-    width: auto !important; /* Allows it to shrink to fit content */
-    display: flex; /* Ensures items are side-by-side */
-    justify-content: flex-end; /* Groups link items together at the start */
-    gap: 20px; /* Controls space BETWEEN link items (Home, Author, etc.) */
+    margin: 0 !important;
+    width: auto !important;
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 20px; 
 }
 
 .nav-links a {
@@ -72,26 +70,23 @@ body {
 }
 
 /* Main Container */
-/* Main Container - Optimized */
+
 .container {
     flex: 1;
-    width: 95%; /* Increased width slightly */
+    width: 95%; 
     max-width: 1200px;
-    margin: 1rem auto; /* Reduced top margin */
+    margin: 1rem auto; 
 }
-
 /* Hero Section */
-/* Hero Section - UPDATED WITH IMAGE */
+
 .hero-section {
     text-align: center;
     padding: 5rem 2rem;
-    /* Remove the background from here so it becomes transparent */
     background: transparent; 
     border-radius: 8px;
     margin-bottom: 3rem;
 }
 
-/* Make the title pop more against the background */
 .hero-section h1 {
     font-size: 3rem;
     color: var(--primary-blue);
@@ -101,14 +96,13 @@ body {
 
 .hero-section p {
     font-size: 1.3rem;
-    color: rgba(255, 255, 255, 0.9); /* Light white */
+    color: rgba(255, 255, 255, 0.9); 
     margin-bottom: 2.5rem;
     max-width: 800px;
     margin-left: auto;
     margin-right: auto;
 }
 
-/* Button override to make them look better on the background */
 .btn-secondary {
     background-color: transparent;
     color: white;
@@ -153,20 +147,16 @@ body {
     border: 2px solid var(--primary-blue);
 }
 
-/* Features Grid */
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
 }
 
-/* =========================================
-   3. CARDS & ZOOM EFFECTS (FIXED)
-   ========================================= */
+
 .feature-card, .article-card, .dashboard-container, .dashboard-card, 
 div[style*="background: white"], 
 div[style*="background:white"] {
-    /* Adding a more solid white with blur for readability */
     background: rgba(255, 255, 255, 0.9) !important; 
     backdrop-filter: blur(15px);
     padding: 2rem;
@@ -175,10 +165,9 @@ div[style*="background:white"] {
     box-shadow: 0 8px 32px rgba(0,0,0,0.08);
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
     animation: fadeInUp 0.6s ease-out forwards;
-    color: #333 !important; /* Forces text to be dark in light mode */
+    color: #333 !important;
 }
 
-/* Specific fix for Dark Mode transition */
 body.dark-mode .feature-card, 
 body.dark-mode .article-card, 
 body.dark-mode .dashboard-container,
@@ -190,7 +179,7 @@ body.dark-mode div[style*="background: white"] {
 }
 
 .feature-card:hover {
-    transform: translateY(-10px); /* Makes them pop when you hover */
+    transform: translateY(-10px); 
 }
 
 .feature-card i {
@@ -212,11 +201,10 @@ footer {
     border-top: 1px solid #ddd;
 }
 
-/* --- Article Card Image Styles --- */
 
 .article-image-container {
     width: 100%;
-    height: 200px; /* Fixed height for the preview */
+    height: 200px; 
     overflow: hidden;
     background-color: #f8fafc;
     border-bottom: 1px solid rgba(0,0,0,0.05);
@@ -229,7 +217,6 @@ body.dark-mode .article-image-container {
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
-/* If the PDF fails to load or is missing */
 .no-file-placeholder {
     display: flex;
     flex-direction: column;
@@ -242,30 +229,24 @@ body.dark-mode .article-image-container {
 .article-thumbnail {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* This prevents the image from stretching */
+    object-fit: cover; 
     display: block;
 }
 
-/* Glassmorphism effect for Article Cards */
 
-
-/* New, subtle transformation */
-/* 1. This keeps the card the same size but gives it a subtle lift */
 .article-card:hover {
-    transform: translateY(-5px) scale(1) !important; /* Scale 1 means NO size change */
+    transform: translateY(-5px) scale(1) !important;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
     z-index: 10;
 }
 
-/* 2. This makes ONLY the colored/image part at the top zoom in */
 .article-card:hover .article-image-container {
-    transform: scale(1.08); /* Only the top part zooms */
+    transform: scale(1.08); 
 }
 
-/* 3. This is CRITICAL: It clips the zoom so it doesn't spill out of the card */
 .article-image-container {
     transition: transform 0.4s ease;
-    overflow: hidden; /* This acts like a window frame */
+    overflow: hidden;
 }
 
 .article-card-content {
@@ -274,9 +255,7 @@ body.dark-mode .article-image-container {
     display: flex;
     flex-direction: column;
 }
-/* --- EXTRA POLISH PACK --- */
 
-/* Makes all cards "fade in" when the page loads */
 .article-card, .feature-card, .dashboard-container {
     animation: fadeInUp 0.6s ease-out forwards;
 }
@@ -292,7 +271,6 @@ body.dark-mode .article-image-container {
     }
 }
 
-/* Adds a subtle "glow" to the active navigation link */
 .nav-links a:hover {
     text-shadow: 0 0 10px rgba(0, 86, 179, 0.5);
     color: var(--primary-blue) !important;
@@ -310,7 +288,6 @@ body.dark-mode .article-image-container {
     border-radius: 10px;
 }
 
-/* --- Trending Variables --- */
 :root {
     --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
     --bg-light: #f8fafc;
@@ -320,7 +297,7 @@ body.dark-mode .article-image-container {
     --accent: #10b981;
 }
 
-/* --- Dark Mode Colors --- */
+/*Dark Mode Colors*/
 body.dark-mode {
     background: var(--bg-dark) !important;
     color: #f1f5f9 !important;
@@ -334,7 +311,6 @@ body.dark-mode div[style*="background: white"] {
     border: 1px solid rgba(255,255,255,0.1) !important;
 }
 
-/* --- Modern Navbar --- */
 .navbar {
     background: var(--nav-light);
     backdrop-filter: blur(12px);
@@ -364,7 +340,6 @@ body.dark-mode div[style*="background: white"] {
     transition: 0.3s;
 }
 
-/* THE INDICATOR: This shows which section you are in */
 .nav-links a:not(.btn-login):hover, 
 .nav-links a:not(.btn-login).active {
     color: #6366f1;
@@ -382,7 +357,6 @@ body.dark-mode div[style*="background: white"] {
     border-radius: 5px;
 }
 
-/* Final Logout Lock - No Movement */
 .nav-links .btn-login, 
 .nav-links .btn-login:hover {
     transform: none !important;
@@ -395,7 +369,6 @@ body.dark-mode div[style*="background: white"] {
     width: 100%;
 }
 
-/* --- Theme Toggle Style --- */
 .theme-btn {
     background: var(--primary-grad);
     border: none;
@@ -412,7 +385,7 @@ body.dark-mode div[style*="background: white"] {
     transform: rotate(20deg) scale(1.1);
 }
 
-/* --- Gradient Buttons --- */
+/*  Gradient Buttons */
 .btn-primary {
     background: var(--primary-grad) !important;
     border: none !important;
@@ -423,45 +396,40 @@ body.dark-mode div[style*="background: white"] {
     box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5) !important;
 }
 
-/* 1. Active Link Persistence */
 .nav-links a.active {
     color: #6366f1 !important;
 }
 
 .nav-links a.active::after {
-    width: 100% !important; /* This keeps the line visible */
+    width: 100% !important;
     background: linear-gradient(90deg, #6366f1, #a855f7);
 }
 
-/* 2. Home Page Card Zoom Effect */
-/* Apply 'zoom-card' class to your Home, Author, Reviewer, and Reader cards */
+
 .feature-card, .zoom-card {
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease !important;
     cursor: pointer;
 }
 
 .feature-card:hover, .zoom-card:hover {
-    transform: scale(1.1) translateY(-5px) !important; /* Zooms in and lifts up */
+    transform: scale(1.1) translateY(-5px) !important; 
     box-shadow: 0 15px 45px rgba(99, 102, 241, 0.2) !important;
     z-index: 10;
 }
 
-/* 3. Dark Mode Button Positioning */
 .nav-item-end {
-    margin-left: auto; /* Pushes the toggle to the right before logout */
+    margin-left: auto;
     display: flex;
     align-items: center;
     padding-left: 20px;
 }
 
-/* 4. Global Dark Mode Overrides */
-/* --- Global Dark Mode Background Fix --- */
+
 
 
 
 body.dark-mode {
 
-    /* This adds a 80% dark overlay over your bg1.jpg image */
 
     background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
 
@@ -483,7 +451,6 @@ body.dark-mode {
 
 
 
-/* Ensure cards stay readable over the image in dark mode */
 
 body.dark-mode .navbar,
 
@@ -493,7 +460,7 @@ body.dark-mode .feature-card,
 
 body.dark-mode .article-card {
 
-    background: rgba(30, 41, 59, 0.7) !important; /* Semi-transparent Slate */
+    background: rgba(30, 41, 59, 0.7) !important; 
 
     backdrop-filter: blur(12px) !important;
 
@@ -501,9 +468,7 @@ body.dark-mode .article-card {
 
 }
 
-/* --- Dashboard & Form Dark Mode Correction --- */
 
-/* 1. Fix the Submission Form & Tables */
 .dashboard-container, .auth-card, 
 div[style*="background: white"] {
     background: rgba(255, 255, 255, 0.8) !important;
@@ -515,12 +480,11 @@ div[style*="background: white"] {
 
 body.dark-mode div[style*="background: white"],
 body.dark-mode .dashboard-container {
-    background: rgba(30, 41, 59, 0.7) !important; /* Slate Blue Transparent */
+    background: rgba(30, 41, 59, 0.7) !important; 
     color: #f1f5f9 !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-/* 2. Style the Inputs (Fixing the White Abstract Box) */
 form input[type="text"], 
 form textarea, 
 select {
@@ -540,7 +504,6 @@ body.dark-mode select {
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
-/* 3. Professional Table Styling for Dashboards */
 table {
     width: 100%;
     border-collapse: separate;
@@ -564,7 +527,6 @@ body.dark-mode td {
     color: #cbd5e1 !important;
 }
 
-/* 4. Fix the Status Badge */
 span[style*="background: #e9ecef"] {
     background: rgba(99, 102, 241, 0.2) !important;
     color: #818cf8 !important;
@@ -572,26 +534,23 @@ span[style*="background: #e9ecef"] {
     padding: 4px 12px !important;
 }
 
-/* --- Login & Register Form Styling --- */
+/*  Login & Register Form Styling  */
 
-/* Centers the login card on the page */
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: calc(100vh - 150px); /* Adjusts height based on navbar/footer */
+    min-height: calc(100vh - 150px); 
 }
 
-/* Styles the input rows inside {{ form.as_p }} */
 form p {
     margin-bottom: 1.5rem;
     text-align: left;
 }
 
-/* Targets both Username and Password inputs */
 form input[type="text"], 
 form input[type="password"] {
-    width: 100% !important; /* Forces password to be full width */
+    width: 100% !important; 
     padding: 12px 15px !important;
     border-radius: 10px !important;
     border: 1px solid #cbd5e1 !important;
@@ -601,7 +560,6 @@ form input[type="password"] {
     margin-top: 5px;
 }
 
-/* Dark Mode support for the login box */
 body.dark-mode form input[type="text"], 
 body.dark-mode form input[type="password"] {
     background: rgba(15, 23, 42, 0.6) !important;
@@ -609,7 +567,6 @@ body.dark-mode form input[type="password"] {
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
-/* Labels (Username/Password text) */
 form label {
     font-weight: 600;
     color: var(--primary-blue);
@@ -620,18 +577,16 @@ body.dark-mode form label {
     color: #818cf8;
 }
 
-/* --- High-End Dashboard Styling --- */
 
-/* 1. Dashboard Grid & Spacing */
+/* Dashboard Grid & Spacing */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 350px 1fr; /* Form on left, Table on right */
+    grid-template-columns: 350px 1fr; 
     gap: 2rem;
     margin: 2rem auto;
     align-items: start;
 }
 
-/* 2. Glassmorphism Card (The Container) */
 .dashboard-card {
     background: rgba(255, 255, 255, 0.85) !important;
     backdrop-filter: blur(15px);
@@ -647,11 +602,11 @@ body.dark-mode .dashboard-card {
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* 3. Modern Tables */
+/* Modern Tables */
 .dashboard-table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 12px; /* Creates the "floating row" look */
+    border-spacing: 0 12px;
 }
 
 .dashboard-table th {
@@ -678,13 +633,12 @@ body.dark-mode .dashboard-table td {
     background: rgba(255, 255, 255, 0.03);
 }
 
-/* 4. Entrance Animation */
+/* Entrance Animation */
 @keyframes slideInUp {
     from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* 5. Save/Action Button inside Table */
 .btn-save {
     background: var(--primary-grad);
     color: white;
@@ -698,7 +652,6 @@ body.dark-mode .dashboard-table td {
     margin-top: 9px;
 }
 
-/* Styling for the dropdown in the Editor Dashboard */
 .modern-select {
     padding: 8px;
     border-radius: 8px;
@@ -714,7 +667,6 @@ body.dark-mode .modern-select {
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Compact form for Reviewer Table */
 .reviewer-mini-form p {
     margin: 0 0 5px 0 !important;
 }
@@ -729,15 +681,12 @@ body.dark-mode .modern-select {
     font-size: 0.85rem !important;
 }
 
-/* --- Registration Page Polish --- */
 
-/* Hide the bulky Django help text/bullets for a cleaner look */
 .auth-container ul, 
 .auth-container .helptext {
     display: none;
 }
 
-/* Ensure ALL input types on the register page are styled */
 .auth-container input[type="text"],
 .auth-container input[type="password"],
 .auth-container input[type="email"],
@@ -759,7 +708,6 @@ body.dark-mode .auth-container input {
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
-/* Style the labels to be more visible */
 .auth-container label {
     font-weight: 600;
     color: var(--primary-blue);
@@ -770,15 +718,13 @@ body.dark-mode .auth-container label {
     color: #818cf8;
 }
 
-/* Target the label and input for name specifically to hide them */
 
-/* --- Simple & Clean Login Button --- */
 
 .btn-login, .btn-primary {
-    background-color: #4f46e5 !important; /* Indigo solid color */
+    background-color: #4f46e5 !important; 
     color: white !important;
     padding: 10px 24px !important;
-    border-radius: 6px !important; /* Clean, slightly rounded edges */
+    border-radius: 6px !important; 
     font-weight: 500;
     text-decoration: none;
     border: none !important;
@@ -788,39 +734,33 @@ body.dark-mode .auth-container label {
     text-align: center;
 }
 
-/* Subtle Hover Effect */
 .btn-login:hover, .btn-primary:hover {
-    background-color: #8580de !important; /* Slightly darker indigo */
-    transform: none !important; /* Stays static as per your request */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Very light shadow */
+    background-color: #8580de !important; 
+    transform: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
 }
 
-/* Active State (When clicked) */
 .btn-login:active, .btn-primary:active {
     background-color: #3730a3 !important;
 }
 
-/* Dark Mode adjustment */
 body.dark-mode .btn-login, 
 body.dark-mode .btn-primary {
     background-color: #6366f1 !important;
 }
 
-/* --- Dark Mode Footer Styling --- */
 
 body.dark-mode footer {
-    background-color: rgba(15, 23, 42, 0.9) !important; /* Deep dark blue/black */
-    color: #94a3b8 !important; /* Muted gray text */
+    background-color: rgba(15, 23, 42, 0.9) !important; 
+    color: #94a3b8 !important; 
     border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(10px); /* Blurs the background image behind the footer */
+    backdrop-filter: blur(10px); 
 }
 
-/* Optional: Make the footer text slightly brighter on hover */
 body.dark-mode footer:hover {
     color: #f1f5f9 !important;
 }
 
-/* --- Library Card Hover Effects --- */
 
 .article-card:hover .branding-content {
     transform: scale(1.1);
@@ -835,7 +775,6 @@ body.dark-mode footer:hover {
     left: 125%;
 }
 
-/* Fix for the card title wrapping */
 .article-card h3 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -843,49 +782,39 @@ body.dark-mode footer:hover {
     min-height: 2.8rem;
 }
 
-/* --- NEW HOVER LOGIC: ONLY ZOOM THE TOP BOX --- */
 
-/* This keeps the card exactly the same size */
 .article-card:hover, .zoom-card:hover {
     transform: translateY(-5px) scale(1) !important; 
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
     z-index: 5;
 }
 
-/* This makes ONLY the top color/image area zoom in */
 .article-card:hover .article-image-container {
-    transform: scale(1.1); /* Zoom only the inner part */
+    transform: scale(1.1);
 }
 
-/* This clips the zoom so it doesn't leak out of the card */
 .article-image-container {
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden !important; 
 }
 
-/* This fixes your big search button */
-/* =========================================
-   FINAL SEARCH BAR ALIGNMENT & MARGIN
-   ========================================= */
 
-/* 1. Add top margin and clean the outer box */
 form[action*="browse"] {
     display: flex !important;
-    align-items: stretch !important; /* Makes button and input same height */
+    align-items: stretch !important; 
     max-width: 600px;
-    margin: 4rem auto 2rem auto !important; /* 4rem is the top margin */
-    background: transparent !important; /* Removes that gray frame */
-    padding: 0 !important; /* Removes the gap around the input */
+    margin: 4rem auto 2rem auto !important; 
+    background: transparent !important;
+    padding: 0 !important; 
     border-radius: 12px;
-    overflow: hidden; /* Clips the corners perfectly */
+    overflow: hidden; 
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* 2. Fix the Input Field */
 .modern-input {
     flex: 1;
     height: 50px !important;
-    background: rgba(15, 23, 42, 0.8) !important; /* Darker for better contrast */
+    background: rgba(15, 23, 42, 0.8) !important; 
     border: none !important;
     border-radius: 0 !important; 
     color: white !important;
@@ -893,10 +822,9 @@ form[action*="browse"] {
     margin : 0 !important;
 }
 
-/* 3. Fix the Purple Search Button */
 form[action*="browse"] button[type="submit"] {
     width: 65px !important;
-    height: 50px !important; /* Matches input height exactly */
+    height: 50px !important; 
     background: var(--primary-grad) !important;
     border: none !important;
     border-radius: 3px 10px 10px 3px !important;
@@ -908,23 +836,20 @@ form[action*="browse"] button[type="submit"] {
     padding: 10px !important;
 }
 
-/* 4. Center the Search Icon */
 form[action*="browse"] button[type="submit"] i {
     font-size: 1.2rem !important;
     color: white !important;
     margin: 0 !important;
 }
 
-/* This adds the separation in Light Mode */
 .dashboard-table td {
-    background: rgba(0, 0, 0, 0.03); /* Very light gray/blue tint */
+    background: rgba(0, 0, 0, 0.03); 
     border-top: 1px solid rgba(0, 0, 0, 0.05);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     padding: 20px 15px;
     transition: 0.3s;
 }
 
-/* Adds the rounded corners to the start and end of each row */
 .dashboard-table td:first-child {
     border-left: 1px solid rgba(0, 0, 0, 0.05);
     border-radius: 12px 0 0 12px;
@@ -935,45 +860,39 @@ form[action*="browse"] button[type="submit"] i {
     border-radius: 0 12px 12px 0;
 }
 
-/* Hover effect for Light Mode rows */
 .dashboard-table tr:hover td {
-    background: rgba(99, 102, 241, 0.05) !important; /* Subtle purple tint on hover */
+    background: rgba(99, 102, 241, 0.05) !important;
     transform: scale(1.01);
 }
 
-/* --- MOBILE RESPONSIVENESS --- */
+/*  MOBILE RESPONSIVENESS  */
 
 @media (max-width: 768px) {
-    /* 1. Navbar: Stack links vertically or hide them */
     .nav-links {
-        display: none; /* Hide standard links; you can add a hamburger menu later */
+        display: none; 
     }
 
-    /* 2. Dashboards: Stack the Form and the Table */
     .dashboard-grid {
-        grid-template-columns: 1fr !important; /* Forces one column layout */
+        grid-template-columns: 1fr !important;
         gap: 1.5rem;
     }
 
-    /* 3. The Table: Make it scroll horizontally so it doesn't break the screen */
     .dashboard-card {
         overflow-x: auto;
         padding: 1rem !important;
     }
 
     .dashboard-table {
-        min-width: 600px; /* Ensures table stays readable while scrolling */
+        min-width: 600px; 
     }
 
-    /* 4. Abstract Popups: Make them wider for mobile fingers */
     [id^="abs-"] {
-        width: 90vw !important; /* Almost full width of the mobile screen */
+        width: 90vw !important; 
         left: 5% !important;
-        position: fixed !important; /* Float in middle of screen */
+        position: fixed !important; 
         top: 20% !important;
     }
 
-    /* 5. Search Bar (Digital Library) */
     form[action*="browse"] {
         flex-direction: column;
         gap: 10px;
@@ -986,7 +905,6 @@ form[action*="browse"] button[type="submit"] i {
     }
 }
 
-/* --- Desktop: Hide the icon --- */
 .menu-toggle {
     display: none;
     cursor: pointer;
@@ -994,14 +912,13 @@ form[action*="browse"] button[type="submit"] i {
     color: white;
 }
 
-/* --- Mobile Responsiveness --- */
 @media (max-width: 768px) {
     .menu-toggle {
-        display: block; /* Show hamburger icon */
+        display: block; 
     }
 
     .nav-links {
-        display: none; /* Hide links by default */
+        display: none; 
         flex-direction: column;
         position: absolute;
         top: 70px;
@@ -1015,7 +932,6 @@ form[action*="browse"] button[type="submit"] i {
         z-index: 1000;
     }
 
-    /* When the 'active' class is added via JS, show the menu */
     .nav-links.active {
         display: flex;
     }
@@ -1024,46 +940,39 @@ form[action*="browse"] button[type="submit"] i {
         margin: 15px 0;
     }
 }
-/* Ensure the action container looks good in Light Mode */
 body:not(.dark-mode) .nav-actions {
     background: transparent;
 }
 
-/* Light Mode style for the Dark Mode toggle button icon */
 body:not(.dark-mode) .theme-btn {
-    color: #1e293b !important; /* Dark slate color for the moon/sun icon */
+    color: #1e293b !important;
     background: rgba(0, 0, 0, 0.05);
 }
 
-/* Ensure the Logout button text is still readable in Light Mode */
 body:not(.dark-mode) .btn-login {
     box-shadow: 0 4px 10px rgba(147, 85, 229, 0.2);
 }
 
-/* Mobile Menu Background in Light Mode */
 @media (max-width: 768px) {
     body:not(.dark-mode) .nav-links {
-        background: #ffffff !important; /* Pure white background for mobile menu */
+        background: #ffffff !important; 
         border-bottom: 2px solid #9355e5;
         box-shadow: 0 10px 15px rgba(0,0,0,0.1);
     }
 
     body:not(.dark-mode) .nav-links li a {
-        color: #a2b4d1 !important; /* Dark text for links in light mode */
+        color: #a2b4d1 !important; 
     }
 }
 
-/* 1. Make the Hamburger Menu visible in Light Mode */
 body:not(.dark-mode) .menu-toggle i {
-    color: #1e293b !important; /* Dark slate color */
+    color: #1e293b !important; 
 }
 
-/* 2. Make the Moon Icon visible in Light Mode */
 body:not(.dark-mode) .theme-btn i {
     color: #1e293b !important;
 }
 
-/* 3. Add a subtle shadow to the Theme Button so it pops in Light Mode */
 body:not(.dark-mode) .theme-btn {
     background: rgba(0, 0, 0, 0.05) !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);

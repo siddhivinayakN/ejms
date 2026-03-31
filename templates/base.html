@@ -79,7 +79,6 @@
         icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
     });
 
-    // Check for saved theme on load
     if (localStorage.getItem('theme') === 'dark') {
         body.classList.add('dark-mode');
         icon.className = 'fa-solid fa-sun';
@@ -91,7 +90,6 @@ const navList = document.getElementById('nav-list');
 menuToggle.addEventListener('click', () => {
     navList.classList.toggle('active');
     
-    // Optional: Change icon from bars to 'X' when open
     const icon = menuToggle.querySelector('i');
     if (navList.classList.contains('active')) {
         icon.classList.replace('fa-bars', 'fa-xmark');
